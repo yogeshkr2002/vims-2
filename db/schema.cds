@@ -33,7 +33,10 @@ entity Invoices : cuid, managed {
   vendor            : Association to Vendors @mandatory;
   invoiceDate       : Date                   @mandatory;
   dueDate           : Date                   @mandatory;
-  amount            : Decimal(15, 2)         @mandatory @assert.range: [0.01, 1000000];
+  amount            : Decimal(15, 2)         @mandatory  @assert.range: [
+    0.01,
+    1000000
+  ];
   currency          : String(3)              @mandatory;
   status            : String(10) enum {
     DRAFT;
@@ -44,29 +47,36 @@ entity Invoices : cuid, managed {
   } default 'DRAFT';
 
   statusCriticality : Integer = case
-                                  status
-                                  when 'DRAFT'
+                                  when status = 'DRAFT'
                                        then 0
-                                  when 'SUBMITTED'
+                                  when status = 'SUBMITTED'
                                        then 2
-                                  when 'APPROVED'
+                                  when status = 'APPROVED'
                                        then 3
-                                  when 'REJECTED'
+                                  when status = 'REJECTED'
                                        then 1
-                                  when 'PAID'
+                                  when status = 'PAID'
                                        then 3
                                   else 0
                                 end;
 
-  canSubmit         : Boolean = (
-    status = 'DRAFT'
-  );
-  canApprove        : Boolean = (
-    status = 'SUBMITTED'
-  );
-  canReject         : Boolean = (
-    status = 'SUBMITTED'
-  );
+  canSubmit         : Boolean = case
+                                  when status = 'DRAFT'
+                                       then true
+                                  else false
+                                end;
+
+  canApprove        : Boolean = case
+                                  when status = 'SUBMITTED'
+                                       then true
+                                  else false
+                                end;
+
+  canReject         : Boolean = case
+                                  when status = 'SUBMITTED'
+                                       then true
+                                  else false
+                                end;
 
   submittedBy       : String(50);
   submittedAt       : Timestamp;
