@@ -1,0 +1,84 @@
+{
+  "name": "evims",
+  "version": "1.0.0",
+  "dependencies": {
+    "@cap-js/hana": "^3",
+    "@sap-cloud-sdk/connectivity": "^4.7.0",
+    "@sap-cloud-sdk/http-client": "^4.7.0",
+    "@sap-cloud-sdk/resilience": "^4.7.0",
+    "@sap/cds": "^10"
+  },
+  "devDependencies": {
+    "@cap-js/sqlite": "^2.4",
+    "@sap/cds-dk": "^10.0.3",
+    "cds-plugin-ui5": "^0.17.0"
+  },
+  "scripts": {
+    "start": "cds-serve",
+    "watch-invoicemanagement": "cds watch --open invoicemanagement/index.html?sap-ui-xx-viewCache=false --livereload false",
+    "watch-vendorinvoices": "cds watch --open vendorinvoices/index.html?sap-ui-xx-viewCache=false --livereload false",
+    "watch-approverapp": "cds watch --open approverapp/index.html?sap-ui-xx-viewCache=false --livereload false",
+    "watch-viewerapp": "cds watch --open viewerapp/index.html?sap-ui-xx-viewCache=false --livereload false"
+  },
+  "private": true,
+  "cds": {
+    "fiori": {
+      "bypass_draft": false
+    },
+    "requires": {
+      "[development]": {
+        "auth": {
+          "kind": "mocked",
+          "users": {
+            "admin": {
+              "password": "admin",
+              "roles": [
+                "Admin"
+              ]
+            },
+            "manager": {
+              "password": "manager",
+              "roles": [
+                "VendorManager"
+              ]
+            },
+            "approver": {
+              "password": "approver",
+              "roles": [
+                "Approver"
+              ]
+            },
+            "viewer": {
+              "password": "viewer",
+              "roles": [
+                "Viewer"
+              ]
+            }
+          }
+        }
+      },
+      "[production]": {
+        "db": "hana",
+        "auth": "xsuaa"
+      },
+      "destinations": true,
+      "API_BUSINESS_PARTNER": {
+        "kind": "odata-v2",
+        "model": "srv/external/API_BUSINESS_PARTNER",
+        "credentials": {
+          "destination": "S4HANA"
+        }
+      },
+      "html5-repo": true
+    }
+  },
+  "workspaces": [
+    "app/*"
+  ],
+  "sapux": [
+    "app/invoicemanagement",
+    "app/vendorinvoices",
+    "app/approverapp",
+    "app/viewerapp"
+  ]
+}
