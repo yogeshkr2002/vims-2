@@ -211,6 +211,14 @@ annotate service.Invoices with @(
             Action                    : 'AdminService.rejectInvoice',
             ![Core.OperationAvailable]: canReject,
         },
+        {
+            // Unbound service-level action (no OperationAvailable — it isn't tied to a
+            // selected row), so Fiori Elements renders this as an always-enabled button
+            // in the List Report table toolbar.
+            $Type : 'UI.DataFieldForAction',
+            Label : 'Sync Vendors from S/4HANA',
+            Action: 'AdminService.syncVendorsFromS4',
+        },
     ],
 
     // Buttons on the Object Page header itself (List Report toolbar alone is not enough)
